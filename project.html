@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Rishav ❤️</title>
+  <style>
+    :root{
+      --bg1:#ff758c;
+      --bg2:#ff7eb3;
+      --accent:#fff1f5;
+      --glass: rgba(255,255,255,0.12);
+    }
+    html,body{height:100%;margin:0;font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial;}
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      overflow:hidden;
+      color:white;
+    }
+
+    .card{
+      width: min(920px,94%);
+      padding: 28px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.04));
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+      position: relative;
+      text-align:center;
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+    }
+
+    h1{
+      margin: 0 0 8px 0;
+      font-size: clamp(24px, 4vw, 40px);
+      letter-spacing: 0.6px;
+      text-shadow: 0 6px 22px rgba(0,0,0,0.25);
+    }
+
+    .subtitle{
+      margin:0 0 20px 0;
+      font-size: clamp(14px, 2.2vw, 18px);
+      opacity:0.95;
+    }
+
+    .messageBox{
+      max-width: 760px;
+      margin: 0 auto 18px auto;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height:1.5;
+      background: var(--glass);
+      padding: 16px 18px;
+      border-radius: 12px;
+      box-shadow: inset 0 -2px 8px rgba(255,255,255,0.02);
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:10px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 12px 18px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight:600;
+      transition: transform .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+      color:white;
+      user-select:none;
+    }
+    .btn:active{ transform: scale(.98); }
+    .btn.glow{
+      box-shadow: 0 6px 30px rgba(255,120,145,0.28), 0 2px 8px rgba(0,0,0,0.25);
+    }
+
+    /* hearts container */
+    .stage{ position:absolute; inset:0; pointer-events:none; }
+
+    .heart{
+      position:absolute;
+      width:18px; height:18px;
+      background: #ff3b6b;
+      transform: rotate(45deg);
+      border-radius:3px;
+      opacity:0;
+      will-change: transform, opacity, top, left;
+      box-shadow: 0 6px 18px rgba(255,80,120,0.18);
+    }
+    .heart:before, .heart:after{
+      content:""; position:absolute; width:18px; height:18px; background:#ff3b6b; border-radius:50%;
+    }
+    .heart:before{ top:-9px; left:0; }
+    .heart:after{ left:-9px; top:0; }
+
+    /* sparkle */
+    .spark{
+      position:absolute; width:6px; height:6px; border-radius:50%;
+      background: rgba(255,255,255,0.9); opacity:0; transform:scale(.6);
+      box-shadow: 0 0 12px rgba(255,255,255,0.9);
+    }
+
+    /* small footer note */
+    .note{ margin-top:14px; font-size:13px; opacity:.9; }
+
+    /* mobile adjustments */
+    @media (max-width:520px){
+      .messageBox{ font-size:16px; padding:12px; }
+      .btn{ padding:10px 14px; }
+    }
+
+    /* typing cursor for message */
+    .typed{ display:inline-block; border-right:2px solid rgba(255,255,255,0.9); padding-right:4px; animation: blink 1s steps(2) infinite; }
+    @keyframes blink{ 50%{ border-color: transparent; } }
+
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="Romantic apology card">
+    <h1>Rishav ❤️</h1>
+    <p class="subtitle">Maine yeh sab apke liye banaya — dil se bas ek baar phir se ek mauka de do.</p>
+
+    <div class="messageBox">
+      <!-- This is the animated typed message. Edit the lines below if you want static text. -->
+      <div id="typedText" aria-live="polite" class="typed"></div>
+    </div>
+
+    <div>
+      <button id="forgiveBtn" class="btn glow">Click if you forgive me ❤️</button>
+      </div>
+
+  <div class="stage" id="stage"></div>
+
+  <!-- YouTube embed in an iframe for background music/video -->
+  <!-- Using embed with loop requires playlist param equal to video id -->
+  <iframe id="ytplayer"
+    src="https://www.youtube.com/embed/IfN6yGQtZRc?autoplay=1&loop=1&playlist=IfN6yGQtZRc&controls=0&mute=1&rel=0&modestbranding=1"
+    allow="autoplay; encrypted-media"
+    style="position:fixed; right:-9999px; width:1px; height:1px; border:0;"></iframe>
+
+  <script>
+    // --------- Message typing (edit messageLines to change message) ----------
+    const messageLines = [
+      "Mujhe meri galti ka afsos hai i know maine jo words bol diye h vo mafi k layak ni h but sach m maine jaan kr ni bole te mera koi irrada nahi ta apko hurt krne ka i really sorry yrr..." ,
+      "mai sach me dil se apki respect krti hu but muje nahi pta ta mera jane anjane ka ye gussa es trh apko hurt krega mai to bss chahti ti ki ek bar bss ek baar ap muje mana le usi chakkar me pta ni mera ye misbehave kaise hua ar mai to gussa bhi ni bss chahti ti ki ap mana le bss ar mera esa koi iraada nahi ta " ,
+      "mai apko hamesha khush deekhna chahti hu successfull deekhna chahti hu ar kuch nahi chahti apse " ,
+      "Bas dil se chahti hoon aap mujhe maaf kar do maine jo words bol diye h unke liye mai khud kabhi maaf to ni kr paugi🥺" ,
+     "Main hamesha tumhe khush rakhna chahti hoon. ❤️" ,
+    ];
+
+    const typedEl = document.getElementById('typedText');
+    let lineIndex = 0, charIndex = 0;
+
+    function typeStep(){
+      if(lineIndex >= messageLines.length) {
+        typedEl.classList.remove('typed');
+        return;
+      }
+      const line = messageLines[lineIndex];
+      typedEl.textContent = line.slice(0, charIndex+1);
+      charIndex++;
+      if(charIndex >= line.length){
+        lineIndex++;
+        charIndex = 0;
+        typedEl.classList.remove('typed');
+        // pause between lines
+        setTimeout(()=> { typedEl.classList.add('typed'); typeStep(); }, 900);
+      } else {
+        setTimeout(typeStep, 60);
+      }
+    }
+    typedEl.classList.add('typed');
+    setTimeout(typeStep, 800);
+
+    // ------------- Heart + sparkle animation --------------
+    const stage = document.getElementById('stage');
+    const colors = ['#ff3b6b','#ff6f9a','#ffb3c7','#ffd9e6'];
+
+    function createHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const size = 12 + Math.random()*26;
+      h.style.width = size+'px';
+      h.style.height = size+'px';
+      h.style.left = (Math.random()*100) + '%';
+      h.style.top = '110%';
+      h.style.background = colors[Math.floor(Math.random()*colors.length)];
+      h.style.opacity = 0;
+      stage.appendChild(h);
+
+      // animate via JS
+      const duration = 4500 + Math.random()*2400;
+      const endX = (Math.random()*60 - 30); // sideways drift
+      h.animate([
+        { transform: `translate(0,0) rotate(45deg)`, opacity:0 },
+        { transform: `translate(${endX}px,-40vh) rotate(45deg)`, opacity:1 },
+        { transform: `translate(${endX*2}px,-90vh) rotate(45deg)`, opacity:0 }
+      ], { duration: duration, easing: 'ease-out' });
+
+      setTimeout(()=> h.remove(), duration+60);
+    }
+
+    function createSpark(){
+      const s = document.createElement('div');
+      s.className = 'spark';
+      s.style.left = (20 + Math.random()*60) + '%';
+      s.style.top = (20 + Math.random()*60) + '%';
+      s.style.opacity = 0;
+      stage.appendChild(s);
+      const d = 900 + Math.random()*1200;
+      s.animate([
+        { transform:'scale(.6)', opacity:0 },
+        { transform:'scale(1.2)', opacity:1 },
+        { transform:'scale(.2)', opacity:0 }
+      ], { duration: d, easing:'ease-out' });
+      setTimeout(()=> s.remove(), d+30);
+    }
+
+    setInterval(createHeart, 420);
+    setInterval(createSpark, 1100);
+
+    // -------------- Play control & download HTML button --------------
+    const forgiveBtn = document.getElementById('forgiveBtn');
+    const yt = document.getElementById('ytplayer');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    // If autoplay muted iframe exists, we can unmute by opening a small window or by using user gesture;
+    // Instead, toggle a visible audio by creating an audio element that uses YouTube as source is blocked,
+    // so we will unmute iframe by reloading it with &mute=0 on user click.
+    let musicPlaying = false;
+
+    forgiveBtn.addEventListener('click', () => {
+      if(!musicPlaying){
+        // reload iframe with mute=0 so it plays with sound on user gesture
+        yt.src = "https://www.youtube.com/embed/IfN6yGQtZRc?autoplay=1&loop=1&playlist=IfN6yGQtZRc&controls=0&mute=0&rel=0&modestbranding=1";
+        forgiveBtn.textContent = "I really sorry ❤️";
+        forgiveBtn.classList.remove('glow');
+        musicPlaying = true;
+      } else {
+        // second click toggles pause (simple approach: remove iframe)
+        yt.src = "";
+        forgiveBtn.textContent = "Play Song ❤️";
+        forgiveBtn.classList.add('glow');
+        musicPlaying = false;
+      }
+    });
+
+    // Create downloadable HTML blob (button will download current page HTML)
+    downloadBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      // grab the current HTML (this page)
+      const htmlContent = '<!DOCTYPE html>\\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      downloadBtn.href = url;
+      // let browser handle the download using the download attribute
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    });
+
+    // Accessibility: let keyboard press also trigger the forgiv e button
+    forgiveBtn.addEventListener('keyup', (ev)=> { if(ev.key === 'Enter'){ forgiveBtn.click(); } });
+
+  </script>
+</body>
+</html>
